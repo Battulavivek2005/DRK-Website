@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DRKIST UPDATES</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url("c5a6518e-3067-49d0-b293-31c584ed53f5IMG_20211013_103419.jpg") no-repeat center center/cover;
+      filter: blur(6px) brightness(0.7);
+      z-index: -1;
+    }
+
+    .container {
+      margin-top: 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 90%;
+      max-width: 1000px;
+    }
+
+    .logo img {
+      height: auto;
+      width: 120px;
+      border-radius: 15px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin: 10px 0;
+      font-weight: 600;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+    }
+
+    .tagline {
+      margin: 10px 0 20px;
+      font-size: 0.95rem;
+      color: #fff;
+      background: rgba(0,0,0,0.4);
+      padding: 8px 16px;
+      border-radius: 20px;
+      display: inline-block;
+      font-weight: 500;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      width: 100%;
+      max-width: 700px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      color: white;
+      font-weight: 600;
+      padding: 25px 10px;
+      border-radius: 16px;
+      text-decoration: none;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      font-size: 1rem;
+      transition: 0.3s;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+
+    .btn:hover {
+      transform: translateY(-5px);
+      filter: brightness(1.1);
+    }
+
+    .results { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+    .rules { background: linear-gradient(135deg, #7e57c2, #ab47bc); }
+    .attendance { background: linear-gradient(135deg, #ff6a00, #ee0979); }
+    .events { background: linear-gradient(135deg, #4facfe, #ee0979); }
+    .exam { background: linear-gradient(135deg, #00b09b, #96c93d); }
+    .fee { background: linear-gradient(135deg, #ff9800, #ffb74d); }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      overflow: auto;
+      padding: 10px;
+    }
+
+    .modal-content {
+      background: #fff;
+      color: #333;
+      margin: 50px auto;
+      padding: 20px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 600px;
+      max-height: 80%;
+      overflow-y: auto;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal-content h2 {
+      color: #01120f;
+      margin-top: 0;
+      font-weight: 600;
+    }
+
+    .close {
+      color: #e53935;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .year-buttons {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .year-btn {
+      background: linear-gradient(135deg, #00b09b, #96c93d);
+      color: white;
+      font-weight: 600;
+      padding: 15px;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .year-btn:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #009970, #7dc72c);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #7e57c2;
+      color: white;
+    }
+
+    tr:nth-child(even) { background-color: #f9f9f9; }
+    tr:hover { background-color: #f1f1f1; }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: scale(0.9);}
+      to {opacity: 1; transform: scale(1);}
+    }
+
+    @media (max-width: 768px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .year-buttons { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="logo"><img src="drkist-logo.png" alt="DRKIST Logo"></div>
+    <h1>DRKIST UPDATES</h1>
+    <p class="tagline">★ Approved by AICTE & Affiliated to JNTUH ★</p>
+
+    <div class="grid">
+      <a href="https://drkresults.kesug.com/?i=1" class="btn results">📊 Results</a>
+      <a href="#" class="btn rules" id="rulesBtn">📜 Rules & Regulation</a>
+      <a href="https://drkist.infinityfreeapp.com/?i=1" class="btn attendance">📝 Attendance</a>
+      <a href="#" class="btn events">🎉 Events & Activities</a>
+      <a href="#" class="btn exam" id="examBtn">🧾 Exam Info</a>
+      <a href="#" class="btn fee" id="feeBtn">🏛 Fee Info</a>
+    </div>
+  </div>
+
+  <!-- Rules Modal -->
+  <div id="rulesModal" class="modal">
+    <div class="modal-content">
+      <span class="close" id="closeRules">&times;</span>
+      <h2>Code of Conduct and Discipline in the Campus</h2>
+      <ol>
+       <li>Every student shall attend classes regularly.</li>
+       <li>Students shall dress neatly and decently.</li>
+       <li>Students shall always behave with dignity and courtesy.</li>
+       <li>Students shall desist from damaging the college building...</li>
+       <li>No student shall leave the classroom without the permission of the teacher.</li>
+       <li>Visitors must get written permission from the Principal.</li>
+       <li>No loitering is permitted during class hours.</li>
+       <li>No meeting or entertainment shall be organized without the Principal’s permission.</li>
+       <li>Any lost or found item shall be reported to the office.</li>
+       <li>Irregular attendance, insubordination, or obscenity may lead to suspension or dismissal.</li>
+       <li>Follow all announcements on notice boards.</li>
+       <li>Students are forbidden to collect money for any purpose without prior permission.</li>
+       <li>Smoking, drugs, or alcohol are strictly prohibited.</li>
+       <li>No activity causing disruption to classes or disturbance in the campus is allowed.</li>
+       <li>Political activism is strictly banned.</li>
+       <li>Ragging or harassment of any kind is strictly prohibited.</li>
+
+      </ol>
+    </div>
+  </div>
+
+  <!-- Fee Information Modal -->
+  <div id="feeModal" class="modal">
+    <div class="modal-content">
+      <span class="close" id="closeFee">&times;</span>
+      <h2>College Fee Information A.Y(2024-2025)</h2>
+      <table>
+        <tr><th>Department</th><th>Intake</th><th>Annual Fee</th></tr>
+        <tr><td>CSE - General</td><td>300</td><td>₹60,000</td></tr>
+        <tr><td>CSM - AI & ML</td><td>120</td><td>₹60,000</td></tr>
+        <tr><td>CSD - Data Science</td><td>180</td><td>₹60,000</td></tr>
+        <tr><td>CSC - Cyber Security</td><td>60</td><td>₹60,000</td></tr>
+        <tr><td>EEE</td><td>30</td><td>₹60,000</td></tr>
+        <tr><td>ECE</td><td>60</td><td>₹60,000</td></tr>
+        <tr><td>MECH</td><td>30</td><td>₹60,000</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Exam Information Modal -->
+  <div id="examModal" class="modal">
+    <div class="modal-content">
+      <span class="close" id="closeExam">&times;</span>
+      <h2>Exam Timetables</h2>
+      <div class="year-buttons">
+        <a href="https://example.com/1st-year-timetable.jpg" target="_blank" class="year-btn">1ST YEAR</a>
+        <a href="https://example.com/2nd-year-timetable.jpg" target="_blank" class="year-btn">2ND YEAR</a>
+        <a href="https://example.com/3rd-year-timetable.jpg" target="_blank" class="year-btn">3RD YEAR</a>
+        <a href="https://example.com/4th-year-timetable.jpg" target="_blank" class="year-btn">4TH YEAR</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Rules Modal
+    const rulesModal = document.getElementById("rulesModal");
+    const rulesBtn = document.getElementById("rulesBtn");
+    const closeRules = document.getElementById("closeRules");
+    rulesBtn.onclick = (e) => { e.preventDefault(); rulesModal.style.display = "block"; }
+    closeRules.onclick = () => { rulesModal.style.display = "none"; }
+
+    // Fee Modal
+    const feeModal = document.getElementById("feeModal");
+    const feeBtn = document.getElementById("feeBtn");
+    const closeFee = document.getElementById("closeFee");
+    feeBtn.onclick = (e) => { e.preventDefault(); feeModal.style.display = "block"; }
+    closeFee.onclick = () => { feeModal.style.display = "none"; }
+
+    // Exam Modal
+    const examModal = document.getElementById("examModal");
+    const examBtn = document.getElementById("examBtn");
+    const closeExam = document.getElementById("closeExam");
+    examBtn.onclick = (e) => { e.preventDefault(); examModal.style.display = "block"; }
+    closeExam.onclick = () => { examModal.style.display = "none"; }
+
+    // Close modals when clicking outside
+    window.onclick = (event) => {
+      if (event.target === rulesModal) rulesModal.style.display = "none";
+      if (event.target === feeModal) feeModal.style.display = "none";
+      if (event.target === examModal) examModal.style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
